@@ -1,0 +1,549 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+    background: url('/Proje/public/assets/images/deneme4.jpg') no-repeat center center fixed;
+    background-size: cover;
+    color: #ffffff;
+    overflow-x: hidden;
+    overflow-y: hidden;
+}
+
+.main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+#checkbox {
+    display: none;
+}
+
+.toggle {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    z-index: 1002;
+}
+
+.bars {
+    width: 100%;
+    height: 4px;
+    background-color: rgb(255, 255, 255);
+    border-radius: 5px;
+    transition-duration: .3s;
+}
+
+#checkbox:checked + .toggle #bar1 {
+    transform: rotate(45deg);
+    transform-origin: left center;
+}
+
+#checkbox:checked + .toggle #bar2 {
+    opacity: 0;
+}
+
+#checkbox:checked + .toggle #bar3 {
+    transform: rotate(-45deg);
+    transform-origin: left center;
+}
+
+/* Sidebar */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -220px;
+    width: 200px;
+    height: 100vh;
+    background-color: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px); /* Safari desteği */
+    color: transparent;
+    padding: 60px 10px 20px;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.4);
+    transition: left 0.3s ease;
+    z-index: 1000;
+    border-radius: 0 10px 10px 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Menüleri ve çıkışı dikeyde dağıt */
+}
+
+#checkbox:checked ~ .sidebar {
+    left: 0;
+}
+
+.menu {
+    background-color: transparent;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.menu li {
+    margin: 20px 0;
+}
+
+.menu a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    transition: color 0.2s ease;
+    display: block; /* Tüm alanı tıklanabilir yapmak için */
+    padding: 10px 0; /* Tıklama alanını genişletmek için */
+}
+
+.menu a:hover {
+    color: #f0f0f0;
+}
+
+/* Menü içindeki butonların diğer menü linkleri gibi görünmesi için */
+.menu-button {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 16px;
+    font-family: inherit;
+    cursor: pointer;
+    text-align: left;
+    width: 100%;
+    padding: 10px 0;
+    box-sizing: border-box;
+    transition: color 0.2s ease;
+}
+
+.menu-button:hover {
+    color: #f0f0f0;
+}
+
+/* Çıkış menüsü için ek stil */
+.menu-button-logout {
+    margin-top: auto; /* Otomatik olarak en alta itecektir */
+    padding-top: 20px; /* Üstten biraz boşluk */
+    border-top: 1px solid rgba(255, 255, 255, 0.2); /* Üstüne ince bir çizgi */
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 16px;
+    font-family: inherit;
+    cursor: pointer;
+    text-align: left;
+    width: 100%;
+    padding: 10px 0;
+    box-sizing: border-box;
+    transition: color 0.2s ease;
+}
+
+.menu-button-logout:hover {
+    color: #f0f0f0;
+}
+
+.center-list-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 1300px;
+    max-width: 90%;
+    height: 650px;
+    max-height: 80vh;
+    background-color: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    color: white;
+    overflow-y: auto;
+}
+
+.center-list-container h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 2em;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+}
+
+.center-list-container .my-lists {
+    background-color:transparent ;
+    max-width: 90%;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 1300px;
+    text-align: center;
+}
+
+.center-list-container .my-lists li {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.center-list-container .my-lists li:hover {
+    background-color: rgba(255, 255, 255, 0.25);
+}
+
+.new-list-form {
+    display: flex;
+    width: 100%;
+    margin-bottom: 20px;
+    gap: 10px;
+    align-items: center;
+}
+
+.new-list-form input[type="text"] {
+    flex-grow: 1;
+    padding: 10px 15px;
+    border-radius: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white;
+    font-size: 1em;
+    outline: none;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.new-list-form input[type="text"]::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.new-list-form .add-list-btn {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 1.8em;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.new-list-form .add-list-btn:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+    transform: scale(1.05);
+}
+
+.new-list-form .add-list-btn:active {
+    transform: scale(0.95);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* Mevcut liste (my-lists) için üstten boşluğu düzenle */
+.center-list-container .my-lists {
+    margin-top: 0;
+    list-style: none;
+    padding: 0;
+    width: 100%;
+    text-align: center;
+}
+
+/* Mevcut CSS kodunuzun altına ekleyin veya ilgili yerlere entegre edin */
+
+/* Genel mesaj kutusu stilleri */
+.message-container {
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    width: 100%;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.success-message {
+    background-color: #4CAF50;
+    color: white;
+}
+
+.error-message {
+    background-color: #f44336;
+    color: white;
+}
+
+/* Mevcut liste öğelerinin (my-lists li) düzenini ve görünümünü güncelleyelim */
+.center-list-container .my-lists li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    font-size: 1.1em;
+    color: white;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s ease;
+    min-height: 40px;
+}
+
+.center-list-container .my-lists li:hover {
+    background-color: rgba(255, 255, 255, 0.25);
+}
+
+/* Tamamlanmış görevler için */
+.center-list-container .my-lists li.completed {
+    text-decoration: line-through;
+    opacity: 0.7;
+    background-color: rgba(100, 200, 100, 0.2);
+}
+
+/* Görev içeriği (metin) */
+.item-content {
+    flex-grow: 1;
+    margin: 0 10px;
+    word-wrap: break-word;
+    text-align: left;
+}
+
+/* Checkbox formu */
+/* Animasyonlu Checkbox İçin Yeni CSS */
+.checkbox-container {
+    flex-shrink: 0; /* Küçülmesini engeller */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 25px; /* Konteynerin boyutu */
+    height: 25px;
+    margin-right: 10px; /* Görev metni ile arasında boşluk bırak */
+    /* Checkbox'ın yuvarlağın tam oturması için ayar */
+    --accent-color: #62a8ed; /* Checkbox rengi için bir değişken tanımlayalım */
+}
+
+.check {
+    cursor: pointer;
+    position: relative;
+    margin: auto;
+    width: 18px;
+    height: 18px;
+    -webkit-tap-highlight-color: transparent;
+    transform: translate3d(0, 0, 0);
+}
+
+.check:before {
+    content: "";
+    position: absolute;
+    top: -15px;
+    left: -15px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(34, 50, 84, 0.03);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.check svg {
+    position: relative;
+    z-index: 1;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke: #c8ccd4; /* Varsayılan çizgi rengi */
+    stroke-width: 1.5;
+    transform: translate3d(0, 0, 0);
+    transition: all 0.2s ease;
+}
+
+.check svg path {
+    stroke-dasharray: 60;
+    stroke-dashoffset: 0;
+}
+
+.check svg polyline {
+    stroke-dasharray: 22;
+    stroke-dashoffset: 66;
+}
+
+.check:hover:before {
+    opacity: 1;
+}
+
+.check:hover svg {
+    stroke: var(--accent-color); /* Hover rengi */
+}
+
+/* Checkbox'ın id'sini genel hale getirerek her cbx-XX id'sine uyum sağlar */
+[id^="cbx-"]:checked + .check svg {
+    stroke: var(--accent-color);
+}
+
+[id^="cbx-"]:checked + .check svg path {
+    stroke-dashoffset: 60;
+    transition: all 0.3s linear;
+}
+
+[id^="cbx-"]:checked + .check svg polyline {
+    stroke-dashoffset: 42;
+    transition: all 0.2s linear;
+    transition-delay: 0.15s;
+}
+
+/* Genel liste öğesi düzenlemesi: checkbox ile metin ve silme butonu arasındaki hizalama için */
+.center-list-container .my-lists li {
+    display: flex;
+    align-items: center; /* Dikeyde ortalamayı korur */
+    justify-content: flex-start; /* İçerikleri soldan başlatır */
+    /* Diğer mevcut stiller burada kalmalı */
+    background-color: rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    font-size: 1.1em;
+    color: white;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s ease;
+    min-height: 40px;
+}
+
+/* Metin ve silme butonu konteynerini flex-grow ile genişletelim */
+.center-list-container .my-lists li .item-content {
+    flex-grow: 1; /* Mümkün olduğunca yer kaplar */
+    margin: 0 10px; /* Checkbox ve silme butonu arası boşluk */
+    word-wrap: break-word;
+    text-align: left;
+}
+
+/* Silme butonu formu (butonu hizalamak için) */
+.delete-item-form {
+    flex-shrink: 0;
+    margin-left: auto; /* Görev metni en sol, silme butonu en sağa gitsin */
+}
+
+/* Silme butonu formu (butonu hizalamak için) */
+.delete-item-form {
+    flex-shrink: 0;
+    margin-left: 10px;
+}
+
+/* Silme butonu */
+.delete-item-btn {
+    background-color: rgba(255, 99, 71, 0.4);
+    border: 1px solid rgba(255, 99, 71, 0.6);
+    border-radius: 5px;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    color: white;
+    font-size: 1.2em;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    padding: 0;
+    line-height: 1;
+}
+
+.delete-item-btn:hover {
+    background-color: rgba(255, 99, 71, 0.6);
+    transform: scale(1.05);
+}
+
+.delete-item-btn:active {
+    transform: scale(0.95);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* Görev yok mesajı */
+.no-items {
+    text-align: center;
+    padding: 20px;
+    font-style: italic;
+    opacity: 0.8;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+}
+
+/* Geri Dön Butonu */
+.back-button {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 20px;
+    background-color: rgba(0, 123, 255, 0.5);
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    border: 1px solid rgba(0, 123, 255, 0.7);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.back-button:hover {
+    background-color: rgba(0, 123, 255, 0.7);
+    transform: scale(1.05);
+}
+
+.back-button:active {
+    transform: scale(0.95);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* Sidebarın dikeyde elemanları dağıtması için */
+.sidebar ul.menu {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+/* Çıkış butonu özel konumu */
+.menu-button-logout {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+textarea {
+    font-family: monospace;
+    font-size: 1rem;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    resize: vertical;
+    min-height: 150px;
+}
+ul {
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 6px;
+    max-width: 600px;
+}
+ul li {
+    margin-bottom: 8px;
+    line-height: 1.4;
+}
+button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+}
+button:hover {
+    background-color: #0056b3;
+}

@@ -1,0 +1,568 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+    background: url('/Proje/public/assets/images/deneme4.jpg ') no-repeat center center fixed;
+    
+    background-size: cover;
+    color: #ffffff;
+    overflow-x: hidden;
+    overflow-y: hidden;
+}
+
+/*.background-video {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  min-width: 100%;
+  min-height: 100%;
+  z-index: -1; /* İçerik videonun üstünde görünsün 
+  object-fit: cover; /* Taşmadan ekranı tamamen kaplar 
+}
+*/
+
+/* Start Button */
+.start-button {
+    border-radius: 50px;
+    background-color: transparent;
+    border-color: #ffffff;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+    padding: 25px 45px;
+    font-size: 16px;
+    margin-top: 0px;
+    
+}
+
+.main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.timer-container {
+    text-align: center;
+    background-color: transparent;
+    padding: 20px;
+    border-radius: 50%;
+    width: 500px;
+    height: 500px;
+    border-top: 3px solid #eaeaea;
+    border-left: 3px solid #eaeaea;
+    border-right: 3px solid #eaeaea;
+    border-bottom: none; /* Alt border'ı tamamen kaldırıyoruz */
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px); /* Safari desteği */
+}
+
+.timer {
+    margin-top: 50px;
+    font-size: 120px;
+    font-family: Univers Condensed Light; /* Bu fontun projenize dahil edildiğinden emin olun */
+    font-weight: 500;
+}
+
+/* Menü tuşu (☰ butonu) */
+#checkbox {
+    display: none;
+}
+
+.toggle {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    z-index: 1002;
+}
+
+.bars {
+    width: 100%;
+    height: 4px;
+    background-color: rgb(255, 255, 255);
+    border-radius: 5px;
+    transition-duration: .3s;
+}
+
+#checkbox:checked + .toggle #bar1 {
+    transform: rotate(45deg);
+    transform-origin: left center;
+}
+
+#checkbox:checked + .toggle #bar2 {
+    opacity: 0;
+}
+
+#checkbox:checked + .toggle #bar3 {
+    transform: rotate(-45deg);
+    transform-origin: left center;
+}
+
+/* Sidebar */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -220px;
+    width: 200px;
+    height: 100vh;
+    background-color: transparent;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px); /* Safari desteği */
+    color: transparent;
+    padding: 60px 10px 20px;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.4);
+    transition: left 0.3s ease;
+    z-index: 1000;
+    border-radius: 0 10px 10px 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Menüleri ve çıkışı dikeyde dağıt */
+}
+
+#checkbox:checked ~ .sidebar {
+    left: 0;
+}
+
+.menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.menu li {
+    margin: 35px 0;
+}
+
+.menu a {
+    color: white;
+    text-decoration: none;
+    font-size: 19px;
+    transition: color 0.2s ease;
+    display: block; /* Tüm alanı tıklanabilir yapmak için */
+    padding: 10px 0; /* Tıklama alanını genişletmek için */
+}
+
+.menu a:hover {
+    color: #f0f0f0;
+}
+
+/* Menü içindeki butonların diğer menü linkleri gibi görünmesi için */
+.menu-button {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 19px;
+    font-family: inherit;
+    cursor: pointer;
+    text-align: left;
+    width: 100%;
+    padding: 10px 0;
+    box-sizing: border-box;
+    transition: color 0.2s ease;
+}
+
+.menu-button:hover {
+    color: #f0f0f0;
+}
+
+/* Çıkış menüsü için ek stil */
+.menu-button-logout {
+    margin-top: 400px !important; /* Bu değeri ekran boyutuna göre ayarlamanız gerekebilir */
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 16px;
+    font-family: inherit;
+    cursor: pointer;
+    text-align: left;
+    width: 100%;
+    padding: 10px 0;
+    box-sizing: border-box;
+    transition: color 0.2s ease;
+}
+
+.logout {
+    margin-bottom: 20px;
+}
+
+.menu-button-logout:hover {
+    color: #f0f0f0;
+}
+
+/* To-Do Panel */
+.todo-panel {
+    position: fixed;
+    top: 25%;
+    right: -320px;
+    width: 300px;
+    height: 50vh;
+    background-color: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px); /* Safari desteği */
+    color: rgb(155, 154, 154);
+    padding: 20px;
+    transition: right 0.4s ease;
+    box-shadow: -2px 0 10px rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    border-radius: 10px 0 0 10px;
+    display: flex; /* İçeriklerin dikeyde sıralanması için */
+    flex-direction: column; /* İçeriklerin dikeyde sıralanması için */
+}
+
+.todo-panel.open {
+    right: 0;
+}
+
+.todo-toggle-btn {
+    position: absolute;
+    top: 50%;
+    left: -30px;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 1001;
+    width: 30px;
+    height: 60px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Yamuk şekli ve 180 derece döndürme */
+.todo-toggle-btn::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 30px;
+    height: 60px;
+    background-color: rgba(255, 255, 255, 0.2);
+    clip-path: polygon(100% 0%, 0% 10%, 0% 90%, 100% 100%);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px); /* Safari desteği */
+    border-radius: 0 4px 4px 0;
+    z-index: -1;
+}
+
+/* Ok simgesi ortalanmış */
+.todo-toggle-btn .arrow {
+    display: block;
+    width: 0;
+    height: 0;
+    border-top: 8px solid transparent;
+    border-bottom: 8px solid transparent;
+    border-right: 12px solid white;
+    transition: transform 0.3s ease;
+}
+
+/* Panel açıkken oku döndür (sola) */
+.todo-toggle-btn.rotate .arrow {
+    transform: rotate(180deg);
+}
+
+#todo-form {
+    max-height: 90%; /* Bu değeri gözden geçirin, belki flex-grow daha iyi olur */
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+    color: rgb(255, 255, 255);
+}
+
+#todo-input {
+    background-color: transparent;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ffffff;
+    outline: none;
+    color: rgb(255, 255, 255);
+    opacity: 1;
+}
+
+#todo-input::placeholder {
+    color: white;
+    opacity: 0.7;
+}
+
+#todo-form button {
+    padding: 8px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    background-color: rgba(255, 255, 255, 0.1); /* Hafif arka plan verdim */
+    color: rgb(255, 255, 255);
+    transition: background-color 0.2s ease;
+}
+
+#todo-form button:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* GÖREV LİSTESİ DÜZENLEME BAŞLANGICI */
+#todo-list {
+    flex-grow: 1; /* Panelin içinde kalan tüm dikey alanı kaplamasını sağlar */
+    overflow-y: auto;   
+    margin-top: 20px;
+    list-style: none; /* Siyah noktaları kaldırmak için */
+    padding: 0;
+    color: rgb(255, 255, 255);
+    /* Scrollbar stili için daha fazla CSS gerekebilir, bu temeldir */
+}
+
+#todo-list li {
+    padding: 8px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    margin-bottom: 8px;
+    display: flex; /* İçindeki elemanları (checkbox, metin, buton) hizalamak için */
+    align-items: center; /* Dikeyde ortalamak için */
+    justify-content: space-between; /* Elemanları sola ve sağa yaslamak için */
+    min-height: 35px; /* Minimum yükseklik, içeriğin taşmasını engellemek için */
+    box-sizing: border-box; /* Padding'in genişliği etkilememesi için */
+}
+
+/* Tamamlanmış görev stili */
+#todo-list li.completed .item-content {
+    text-decoration: line-through;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* Checkbox konteyneri ve SVG stilini daha net ve animasyonlu hale getirelim */
+.checkbox-container {
+    flex-shrink: 0; /* Küçülmesini engelle */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 25px; /* Checkbox alanı için sabit genişlik */
+    height: 25px;
+    margin-right: 10px; /* Metinden biraz boşluk bırak */
+    /* Checkbox'ın kendisini gizlediğimiz için bu kısım SVG'nin arka planı gibi davranacak */
+}
+
+/* Checkbox label'ı (SVG içeren kısım) */
+.checkbox-container .check {
+    cursor: pointer;
+    position: relative;
+    display: block; /* Veya inline-block */
+    width: 18px; /* SVG boyutu ile aynı */
+    height: 18px;
+}
+
+.checkbox-container .check path {
+    fill: rgba(255, 255, 255, 0.2); /* Kutunun rengi, şeffaf */
+    stroke: #fff; /* Kutunun çerçeve rengi */
+    stroke-width: 1px;
+    transition: fill 0.3s ease, stroke 0.3s ease;
+}
+
+.checkbox-container .check polyline {
+    fill: none;
+    stroke: #00ff00; /* Tik işaretinin rengi (yeşil) */
+    stroke-width: 2px;
+    stroke-dasharray: 22; /* Tik işaretinin uzunluğu (tahmini) */
+    stroke-dashoffset: 22; /* Gizli başlatmak için */
+    transition: stroke-dashoffset 0.3s ease;
+}
+
+/* Checkbox işaretliyken */
+.checkbox-container input[type="checkbox"]:checked + .check path {
+    fill: #00ff00; /* Tiklendiğinde kutu yeşil olsun */
+    stroke: #00ff00;
+}
+
+.checkbox-container input[type="checkbox"]:checked + .check polyline {
+    stroke-dashoffset: 0; /* Tik işaretini göster */
+}
+
+
+/* Görev Metni */
+.item-content {
+    flex-grow: 1; /* Kalan tüm alanı kaplar */
+    margin: 0; 
+    word-wrap: break-word; /* Uzun kelimeleri kırmayı sağlar */
+    overflow-wrap: break-word; /* Daha iyi uyumluluk için */
+    text-align: left;
+    padding-right: 10px; /* Silme butonundan önce biraz boşluk bırak */
+    color: #ffffff; /* Metin rengi */
+}
+
+/* Silme butonu (Çarpı işareti) */
+.delete-item-btn {
+    background-color: transparent; /* Arka planı şeffaf yap */
+    border: none; /* Çerçeveyi kaldır */
+    border-radius: 5px; /* Köşeleri yuvarla (isteğe bağlı, şeffaf olunca görünmez) */
+    width: 30px; /* Buton genişliği */
+    height: 30px; /* Buton yüksekliği */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: color 0.3s ease, transform 0.2s ease; /* Hover/active efektleri için */
+    color: white; /* Çarpı işaretinin rengi */
+    font-size: 1.2em; /* Çarpı işaretinin boyutu */
+    padding: 0;
+    line-height: 1; /* Metni dikeyde ortalamak için */
+    flex-shrink: 0; /* Butonun küçülmesini engelle */
+    margin-left: 10px; /* Metinden biraz boşluk bırak */
+    opacity: 0.7; /* Hafif şeffaflık */
+}
+
+.delete-item-btn:hover {
+    color: red; /* Üzerine gelince kırmızı olsun */
+    transform: scale(1.1); /* Hafif büyüsün */
+    opacity: 1;
+}
+
+.delete-item-btn:active {
+    transform: scale(0.9); /* Tıklayınca hafif küçülsün */
+}
+/* GÖREV LİSTESİ DÜZENLEME SONU */
+
+
+/* Etüt ve Mola Butonları */
+.etut-mola-buttons {
+    margin-top: 0px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    padding: 0;
+}
+
+.etut-mola-buttons button {
+    padding: 18px 36px;
+    border-radius: 30px;
+    background-color: transparent;
+    border: 2px solid white;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    margin: 0;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.etut-mola-buttons button:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Zaman Ayarlama Inputları */
+.duration-inputs {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 10px;
+    color: white;
+    font-size: 14px;
+}
+
+.duration-inputs input {
+    width: 60px;
+    padding: 5px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    margin-left: 5px;
+    background-color: transparent; /* Input arka planını şeffaf yap */
+    color: white; /* Input metin rengini beyaz yap */
+}   
+
+/* Etüt ve Mola Butonları */
+.etut-mola-buttons {
+    margin-top: 20px; /* Zamanlayıcının altına boşluk */
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    padding: 0;
+    margin-bottom: 20px; /* Focus text'ten önce boşluk */
+}
+
+.etut-mola-buttons button {
+    padding: 18px 36px;
+    border-radius: 30px;
+    background-color: transparent;
+    border: 2px solid white;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.etut-mola-buttons button:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: #f0f0f0;
+}
+
+/* Zaman Ayarlama Inputları */
+.duration-inputs {
+    display: flex;
+    justify-content: center;
+    align-items: center; /* Label ve inputları dikeyde hizala */
+    gap: 10px; /* Elemanlar arası boşluk */
+    margin-top: 20px;
+    margin-bottom: 20px;
+    color: white;
+    font-size: 1em; /* Yazı boyutu */
+    flex-wrap: wrap;
+
+    /* Varsayılan olarak gizle ve geçiş efekti ekle */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.duration-inputs label {
+    margin-right: 5px;
+    font-weight: bold;
+}
+
+.duration-inputs input {
+    margin-top: 0;
+    width: 60px; /* Input genişliği */
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    background-color: rgba(255, 255, 255, 0.1); /* Şeffaf arka plan */
+    color: white;
+    font-size: 1em;
+    outline: none;
+    text-align: center; /* Sayıların ortalanması */
+    -moz-appearance: textfield; /* Firefox'ta okları gizle */
+}
+
+/* Chrome, Safari, Edge için input oklarını gizle */
+.duration-inputs input::-webkit-outer-spin-button,
+.duration-inputs input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* timer-container üzerine gelince inputları göster */
+.timer-container:hover .duration-inputs {
+    opacity: 1;
+    visibility: visible;
+}
+
+#total-time-box {
+  margin-top: 10px;
+  font-size: 14px;
+  cursor: pointer;
+  text-align: center;
+}
+
+#tooltip {
+  display: none;
+  position: absolute;
+  background: #333;
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  z-index: 1000;
+}

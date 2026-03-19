@@ -1,0 +1,48 @@
+CREATE TABLE Users (
+    User_Id INT AUTO_INCREMENT PRIMARY KEY,
+    Username VARCHAR(50) NOT NULL,
+    Email VARCHAR(100) NOT NULL UNIQUE,
+    Password VARCHAR(255) NOT NULL,
+    Is_Admin BOOLEAN DEFAULT FALSE
+);
+
+
+CREATE TABLE Tasks (
+    Task_Id INT AUTO_INCREMENT PRIMARY KEY,
+    User_Id INT NOT NULL,
+    Title VARCHAR(100) NOT NULL,
+    Description TEXT,
+    Status INT DEFAULT 0,
+    FOREIGN KEY (User_Id) REFERENCES Users(User_Id) ON DELETE CASCADE
+);
+
+
+CREATE TABLE Pomodoros (
+    Pomo_Id INT AUTO_INCREMENT PRIMARY KEY,
+    User_Id INT NOT NULL,
+    Start_time TIME NOT NULL,
+    End_time TIME NOT NULL,
+    FOREIGN KEY (User_Id) REFERENCES Users(User_Id) ON DELETE CASCADE
+);
+
+
+
+CREATE TABLE Events (
+    Event_Id INT AUTO_INCREMENT PRIMARY KEY,
+    User_Id INT NOT NULL,
+    Title VARCHAR(100) NOT NULL,
+    Event_Date DATE NOT NULL,
+    Description TEXT,
+    FOREIGN KEY (User_Id) REFERENCES Users(User_Id) ON DELETE CASCADE
+);
+ALTER TABLE Tasks
+DROP COLUMN Description,
+DROP COLUMN Status;
+	CREATE TABLE Duty (
+    Duty_Id INT AUTO_INCREMENT PRIMARY KEY,
+    Task_Id INT,
+    Content VARCHAR(255),
+    Status INT DEFAULT 0,
+    FOREIGN KEY (Task_Id) REFERENCES Tasks(Task_Id) ON DELETE CASCADE
+);
+
